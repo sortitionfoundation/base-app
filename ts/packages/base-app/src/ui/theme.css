@@ -1,0 +1,41 @@
+/* Default design tokens. Apps override these (e.g. from their Tailwind theme). */
+:root {
+  --sf-bg: #ffffff;
+  --sf-bg-subtle: #f4f5f7;
+  --sf-bg-hover: #e9ebef;
+  --sf-fg: #1b1f24;
+  --sf-fg-muted: #5b6470;
+  --sf-border: #d0d5dd;
+  --sf-accent: #1f6feb;
+  --sf-accent-fg: #ffffff;
+  --sf-danger: #c62828;
+  --sf-focus: #1f6feb;
+  --sf-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --sf-radius: 6px;
+  --sf-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sf-bg: #14171c;
+    --sf-bg-subtle: #1d2128;
+    --sf-bg-hover: #2a2f38;
+    --sf-fg: #e6e8eb;
+    --sf-fg-muted: #9aa4b2;
+    --sf-border: #343a45;
+    --sf-accent: #4c8dff;
+    --sf-danger: #ef5350;
+    --sf-focus: #4c8dff;
+  }
+}
+:root[data-theme="dark"] {
+  --sf-bg: #14171c;
+  --sf-bg-subtle: #1d2128;
+  --sf-bg-hover: #2a2f38;
+  --sf-fg: #e6e8eb;
+  --sf-fg-muted: #9aa4b2;
+  --sf-border: #343a45;
+  --sf-accent: #4c8dff;
+  --sf-danger: #ef5350;
+  --sf-focus: #4c8dff;
+}

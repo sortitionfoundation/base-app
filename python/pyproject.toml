@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sf-base-app"
+version = "0.3.0"
+description = "Sortition Foundation base app: RPC, project lifecycle and view models for Pyodide-hosted apps."
+authors = [
+    { name = "Philipp C. Verpoort", email = "pcv@sortitionfoundation.org" }
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.11"
+# No runtime dependencies: pandas/numpy are provided by Pyodide and are only
+# imported lazily by `base_app.data` / `base_app.rpc.marshal`.
+dependencies = []
+
+[project.optional-dependencies]
+pandas = ["pandas>=2.0", "numpy>=2.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "hypothesis>=6.100",
+    "pandas>=2.0",
+    "numpy>=2.0",
+    "ruff>=0.16.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["base_app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["D"]
+extend-select = ["E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "E501"]

@@ -1,0 +1,445 @@
+[
+ {
+  "name": "ping",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c1",
+   "method": "app.ping",
+   "params": {}
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c1",
+   "ok": true,
+   "result": {
+    "ok": true,
+    "rev": 0
+   },
+   "ms": 0
+  }
+ },
+ {
+  "name": "new project",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c2",
+   "method": "project.new",
+   "params": {}
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c2",
+   "ok": true,
+   "result": {
+    "rev": 1,
+    "dirty": false,
+    "result": {},
+    "views": {
+     "app.status": {
+      "key": "app.status",
+      "rev": 1,
+      "status": "open",
+      "dirty": false,
+      "file_name": null,
+      "app_id": "Toy",
+      "app_version": "1.2.3",
+      "schema_version": 2
+     },
+     "items.list": {
+      "key": "items.list",
+      "rev": 1,
+      "items": []
+     }
+    },
+    "invalidated": [
+     "items.page",
+     "items.show"
+    ]
+   },
+   "ms": 0
+  }
+ },
+ {
+  "name": "add item",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c3",
+   "method": "items.add",
+   "params": {
+    "id": 1,
+    "text": "one"
+   }
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c3",
+   "ok": true,
+   "result": {
+    "rev": 2,
+    "dirty": true,
+    "result": {
+     "added": 1
+    },
+    "views": {
+     "items.list": {
+      "key": "items.list",
+      "rev": 2,
+      "items": [
+       [
+        1,
+        "one"
+       ]
+      ]
+     },
+     "app.status": {
+      "key": "app.status",
+      "rev": 2,
+      "status": "open",
+      "dirty": true,
+      "file_name": null,
+      "app_id": "Toy",
+      "app_version": "1.2.3",
+      "schema_version": 2
+     }
+    },
+    "invalidated": [
+     "items.show",
+     "items.page"
+    ]
+   },
+   "ms": 0
+  }
+ },
+ {
+  "name": "fetch views",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c4",
+   "method": "views.fetch",
+   "params": {
+    "requests": [
+     {
+      "key": "items.list"
+     },
+     {
+      "key": "items.show",
+      "params": {
+       "item_id": 1
+      }
+     }
+    ]
+   }
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c4",
+   "ok": true,
+   "result": {
+    "rev": 2,
+    "views": {
+     "items.list": {
+      "ok": true,
+      "view": {
+       "key": "items.list",
+       "rev": 2,
+       "items": [
+        [
+         1,
+         "one"
+        ]
+       ]
+      }
+     },
+     "items.show": {
+      "ok": true,
+      "view": {
+       "key": "items.show",
+       "rev": 2,
+       "text": "one"
+      }
+     }
+    }
+   },
+   "ms": 0
+  }
+ },
+ {
+  "name": "add item, views inline",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c5",
+   "method": "items.add",
+   "params": {
+    "id": 2,
+    "text": "two"
+   }
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c5",
+   "ok": true,
+   "result": {
+    "rev": 3,
+    "dirty": true,
+    "result": {
+     "added": 2
+    },
+    "views": {
+     "items.list": {
+      "key": "items.list",
+      "rev": 3,
+      "items": [
+       [
+        1,
+        "one"
+       ],
+       [
+        2,
+        "two"
+       ]
+      ]
+     },
+     "items.show": {
+      "key": "items.show",
+      "rev": 3,
+      "text": "one"
+     },
+     "app.status": {
+      "key": "app.status",
+      "rev": 3,
+      "status": "open",
+      "dirty": true,
+      "file_name": null,
+      "app_id": "Toy",
+      "app_version": "1.2.3",
+      "schema_version": 2
+     }
+    },
+    "invalidated": [
+     "items.page"
+    ]
+   },
+   "ms": 0
+  }
+ },
+ {
+  "name": "user error",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c6",
+   "method": "items.add",
+   "params": {
+    "id": 2,
+    "text": "again"
+   }
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c6",
+   "ok": false,
+   "error": {
+    "kind": "user",
+    "message": "Item 2 exists",
+    "pytype": "UserError"
+   }
+  }
+ },
+ {
+  "name": "validation error",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c7",
+   "method": "items.add",
+   "params": {
+    "id": "x",
+    "bogus": 1
+   }
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c7",
+   "ok": false,
+   "error": {
+    "kind": "validation",
+    "message": "Invalid parameters.",
+    "pytype": "ValidationError",
+    "data": {
+     "errors": [
+      {
+       "field": "bogus",
+       "message": "unexpected field"
+      },
+      {
+       "field": "id",
+       "message": "expected an integer"
+      },
+      {
+       "field": "text",
+       "message": "required"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "unknown method",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c8",
+   "method": "nope",
+   "params": {}
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c8",
+   "ok": false,
+   "error": {
+    "kind": "not_found",
+    "message": "Unknown method 'nope'.",
+    "pytype": "NotFoundError"
+   }
+  }
+ },
+ {
+  "name": "internal error",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c9",
+   "method": "items.boom",
+   "params": {}
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c9",
+   "ok": false,
+   "error": {
+    "kind": "internal",
+    "message": "An unexpected error occurred.",
+    "pytype": "ZeroDivisionError",
+    "detail": "<detail>",
+    "traceback": "<traceback>"
+   }
+  }
+ },
+ {
+  "name": "stale rev conflicts",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c10",
+   "method": "items.add",
+   "params": {
+    "id": 3,
+    "text": "t",
+    "rev": 1
+   }
+  },
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c10",
+   "ok": false,
+   "error": {
+    "kind": "conflict",
+    "message": "The data changed since it was last shown. Please try again.",
+    "pytype": "ConflictError",
+    "data": {
+     "expected_rev": 1,
+     "current_rev": 3
+    }
+   }
+  }
+ },
+ {
+  "name": "progress",
+  "request": {
+   "v": 1,
+   "t": "req",
+   "id": "c11",
+   "method": "items.run",
+   "params": {
+    "steps": 3
+   },
+   "wantProgress": true
+  },
+  "events": [
+   {
+    "v": 1,
+    "t": "evt",
+    "id": "c11",
+    "kind": "progress",
+    "data": {
+     "phase": "preparing",
+     "step": null,
+     "steps": null,
+     "fraction": null
+    }
+   },
+   {
+    "v": 1,
+    "t": "evt",
+    "id": "c11",
+    "kind": "progress",
+    "data": {
+     "phase": "round",
+     "step": 1,
+     "steps": 3,
+     "fraction": 0.3333333333333333
+    }
+   },
+   {
+    "v": 1,
+    "t": "evt",
+    "id": "c11",
+    "kind": "progress",
+    "data": {
+     "phase": "round",
+     "step": 2,
+     "steps": 3,
+     "fraction": 0.6666666666666666
+    }
+   },
+   {
+    "v": 1,
+    "t": "evt",
+    "id": "c11",
+    "kind": "progress",
+    "data": {
+     "phase": "round",
+     "step": 3,
+     "steps": 3,
+     "fraction": 1.0
+    }
+   }
+  ],
+  "response": {
+   "v": 1,
+   "t": "res",
+   "id": "c11",
+   "ok": true,
+   "result": {
+    "done": true
+   },
+   "ms": 0
+  }
+ }
+]
